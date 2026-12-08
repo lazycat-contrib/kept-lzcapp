@@ -1,0 +1,23 @@
+package: community.lazycat.app.kept
+version: 1.9.10
+name: Kept
+description: Google Keep-style, offline-first self-hosted notes for web and mobile clients with optional sync.
+min_os_version: 1.5.0
+homepage: https://github.com/ericerkz/kept
+author: ericerkz
+license: AGPL-3.0
+locales:
+  zh:
+    description: 类 Google Keep 的离线优先自托管笔记，支持网页与移动端，可选同步。
+    usage: |
+      首次打开应用后创建管理员账号即可使用，无需额外初始化命令。
+
+      数据（数据库、附件、上传和生成文件）保存在应用数据目录，升级前请使用应用内备份或备份该目录。
+      远程访问建议使用应用提供的 HTTPS 入口；实时协作需要代理支持 WebSocket。
+  en:
+    usage: |
+      Create the first administrator account when the app first opens. No extra initialization command is required.
+
+      Data (database, attachments, uploads and generated files) is stored in the application data directory. Use the in-app backup or back up that directory before upgrading.
+
+      Remote access is best served through the application's HTTPS entry. Realtime collaboration requires proxy support for WebSockets.

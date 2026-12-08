@@ -1,0 +1,30 @@
+application:
+  subdomain: kept
+  public_path:
+    - /
+  upstreams:
+    - location: /
+      backend: http://kept:6767/
+services:
+  kept:
+    # upstream: ghcr.io/ericerkz/kept:1.9.10
+    image: ghcr.1ms.run/ericerkz/kept:1.9.10
+    environment:
+      - NODE_ENV=production
+      - PORT=6767
+      - SQLITE_PATH=/app/data/kept.sqlite
+      - PUID=1000
+      - PGID=1000
+      - KEPT_CORS_ALLOW_ALL=1
+      - BASE_URL=https://{{ .S.AppDomain }}
+    binds:
+      - /lzcapp/var/kept/data:/app/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    mem_limit: 1g
