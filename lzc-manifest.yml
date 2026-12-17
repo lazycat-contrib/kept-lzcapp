@@ -7,8 +7,8 @@ application:
       backend: http://kept:6767/
 services:
   kept:
-    # upstream: ghcr.io/ericerkz/kept:1.9.10
-    image: ghcr.1ms.run/ericerkz/kept:1.9.10
+    # upstream: ghcr.io/ericerkz/kept:1.9.11
+    image: ghcr.1ms.run/ericerkz/kept:1.9.11
     environment:
       - NODE_ENV=production
       - PORT=6767

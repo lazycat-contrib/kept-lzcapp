@@ -1,5 +1,5 @@
 package: community.lazycat.app.kept
-version: 1.9.10
+version: 1.9.11
 name: Kept
 description: Google Keep-style, offline-first self-hosted notes for web and mobile clients with optional sync.
 min_os_version: 1.5.0
